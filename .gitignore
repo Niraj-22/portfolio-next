@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local résumé source (the published copy lives in public/)
+/Niraj_Chordia_Resume_FullStack*.pdf
