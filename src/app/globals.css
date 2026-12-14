@@ -1,0 +1,307 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ tokens */
+
+/* Light is the base; .dark (set before first paint) swaps the palette.
+   Neutral greys and a single accent, used sparingly. */
+:root {
+  --background: #fafafa;
+  --foreground: #111114;
+  --card: #ffffff;
+  --card-foreground: #111114;
+  --popover: #ffffff;
+  --popover-foreground: #111114;
+  --primary: #111114;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f1f3;
+  --secondary-foreground: #111114;
+  --muted: #f1f1f3;
+  --muted-foreground: #5f6068;
+  --accent: #f1f1f3;
+  --accent-foreground: #111114;
+  --destructive: #d92d20;
+  --border: #e4e4e8;
+  --input: #d9d9de;
+  --ring: #3451d1;
+  --radius: 0.625rem;
+
+  --tint: #111114;
+  --soft: #34343c;
+  --brand: #3451d1;
+  --card-shadow: 0 1px 2px rgb(17 17 20 / 0.04);
+  --diagram-bg: #fcfcfd;
+  --diagram-dot: rgb(17 17 20 / 0.07);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0b0b0d;
+  --foreground: #ededf0;
+  --card: #111114;
+  --card-foreground: #ededf0;
+  --popover: #111114;
+  --popover-foreground: #ededf0;
+  --primary: #ededf0;
+  --primary-foreground: #0b0b0d;
+  --secondary: #18181c;
+  --secondary-foreground: #ededf0;
+  --muted: #18181c;
+  --muted-foreground: #9b9ba5;
+  --accent: #18181c;
+  --accent-foreground: #ededf0;
+  --destructive: #ff6b6b;
+  --border: #232329;
+  --input: #2e2e35;
+  --ring: #8ea2ff;
+
+  --tint: #ffffff;
+  --soft: #c9c9d1;
+  --brand: #8ea2ff;
+  --card-shadow: none;
+  --diagram-bg: #0e0e11;
+  --diagram-dot: rgb(255 255 255 / 0.06);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-soft: var(--soft);
+  --color-tint: var(--tint);
+  --color-brand: var(--brand);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-rise: rise 1s var(--ease-spring) both;
+  --animate-fade-up: fade-up 1s var(--ease-spring) both;
+  --animate-ping-soft: ping-soft 2s var(--ease-spring) infinite;
+
+  @keyframes rise {
+    from {
+      transform: translateY(110%) rotate(8deg);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+  }
+
+  @keyframes ping-soft {
+    to {
+      transform: scale(3);
+      opacity: 0;
+    }
+  }
+}
+
+@utility wrap {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+
+/* Variable-axis presets for the display face. */
+@utility display-tight {
+  letter-spacing: -0.035em;
+}
+
+@utility display-mid {
+  letter-spacing: -0.02em;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    background: var(--background);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--brand) 25%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+/* --------------------------------------------- effects Tailwind can't express */
+
+/* Count-up for the hero stats: pure CSS, the real number stays in the HTML. */
+@property --n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.num {
+  --n: var(--to);
+  counter-reset: n var(--n);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-js] .num {
+    animation: count 2.2s var(--ease-spring) 0.9s both;
+  }
+
+  [data-js] .num-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  [data-js] .num::before {
+    content: counter(n);
+  }
+}
+
+@keyframes count {
+  from {
+    --n: 0;
+  }
+}
+
+/* Scroll reveals: compositor-driven where supported, IntersectionObserver otherwise. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+
+    .timeline-line::after {
+      animation: grow linear both;
+      animation-timeline: --timeline;
+      animation-range: entry 20% cover 65%;
+    }
+  }
+
+  .io-reveal .reveal {
+    opacity: 0;
+    translate: 0 24px;
+    transition:
+      opacity 0.9s var(--ease-spring),
+      translate 0.9s var(--ease-spring);
+  }
+
+  .io-reveal .reveal.in {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.timeline-wrap {
+  view-timeline-name: --timeline;
+}
+
+.timeline-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--brand);
+  transform-origin: top;
+}
+
+/* Smooth open and close for <details>. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  .more::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.45s var(--ease-spring),
+      content-visibility 0.45s allow-discrete;
+  }
+
+  .more[open]::details-content {
+    block-size: auto;
+  }
+}
+
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Flow diagrams: dim other edges while a node is hovered. */
+.flow svg:has(.node:hover) .edge {
+  opacity: 0.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow .packet {
+    display: none;
+  }
+}
