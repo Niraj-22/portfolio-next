@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
   // Search Console ownership checks, set as Vercel environment variables.
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION,
+    google: process.env.GOOGLE_SITE_VERIFICATION ?? "pzMpC6zLa-W7y7YyxCH-cdkZPm_SMnJcx__1KRhDRGI",
     other: process.env.BING_SITE_VERIFICATION
       ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
       : undefined,
