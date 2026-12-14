@@ -3,7 +3,7 @@
 
 export const site = {
   url: "https://niraj-chordia.vercel.app",
-  title: "Niraj Chordia | Full stack engineer in Pune",
+  title: "Niraj Chordia | Full Stack Engineer, React and AI, Pune",
   description:
     "Niraj Chordia is a full stack engineer and team lead in Pune building voice AI agents and multi-tenant AI platforms with React, TypeScript, Node.js, Python and AWS.",
   updated: "2026-12-14",

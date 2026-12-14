@@ -1,13 +1,24 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Niraj Chordia, full stack engineer and team lead in Pune";
+export const alt = "Niraj Chordia, Full Stack Engineer at Vsynergize AI in Pune";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Bar heights for a short spectrum, echoing the hero strip.
-const bars = [18, 34, 62, 88, 70, 44, 26, 40, 76, 100, 84, 52, 30, 22, 46, 72, 90, 64, 38, 20, 28, 56, 80, 60, 34, 16];
-const ramp = (v: number) =>
-  v > 85 ? "#F6CF48" : v > 65 ? "#EE6A3A" : v > 40 ? "#A8235F" : "#5B1F7A";
+// Same monogram as the favicon.
+const Mark = () => (
+  <svg viewBox="0 0 32 32" width="64" height="64">
+    <rect width="32" height="32" rx="7" fill="#1c1c21" />
+    <path
+      d="M6.75 21.5V10.5L12.75 21.5V10.5"
+      fill="none"
+      stroke="#ffffff"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M25.25 12.4A5.2 5.2 0 1 0 25.25 19.6" fill="none" stroke="#8ea2ff" strokeWidth="2.6" strokeLinecap="round" />
+  </svg>
+);
 
 export default async function Image() {
   return new ImageResponse(
@@ -20,24 +31,39 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "#1A1533",
-          color: "#ECEAF4",
+          background: "#0b0b0d",
+          color: "#ededf0",
         }}
       >
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          <Mark />
+          <div style={{ fontSize: 28, color: "#9b9ba5" }}>niraj-chordia.vercel.app</div>
+        </div>
+
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 124, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>
-            Niraj Chordia
-          </div>
-          <div style={{ marginTop: 28, fontSize: 40, color: "#C9C5DA", lineHeight: 1.3 }}>
-            Full stack engineer and team lead in Pune, building voice AI agents and AI platforms.
+          <div style={{ fontSize: 112, letterSpacing: -4, lineHeight: 1 }}>Niraj Chordia</div>
+          <div style={{ marginTop: 28, fontSize: 40, color: "#c9c9d1" }}>
+            Full Stack Engineer at Vsynergize AI, Pune
           </div>
         </div>
-        <div style={{ display: "flex", alignItems: "flex-end", gap: 10, height: 120 }}>
-          {bars.map((v, i) => (
+
+        <div
+          style={{
+            display: "flex",
+            gap: 14,
+            paddingTop: 28,
+            borderTop: "1px solid #232329",
+            fontSize: 26,
+            color: "#9b9ba5",
+          }}
+        >
+          {["Voice AI agents", "AI platforms", "React", "Node.js", "Python", "AWS"].map((t) => (
             <div
-              key={i}
-              style={{ width: 32, height: `${v}%`, background: ramp(v), borderRadius: 3 }}
-            />
+              key={t}
+              style={{ padding: "8px 18px", border: "1px solid #2e2e35", borderRadius: 10 }}
+            >
+              {t}
+            </div>
           ))}
         </div>
       </div>
