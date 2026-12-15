@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Ship the (small, Tailwind) CSS inside the HTML so it never blocks render.
+    inlineCss: true,
+  },
   // The résumé stays downloadable from the site but out of search results.
   async headers() {
     return [

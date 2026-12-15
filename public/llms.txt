@@ -1,26 +1,26 @@
 # Niraj Chordia
 
-> Full stack engineer and team lead at Vsynergize AI in Pune, India. Builds voice AI agents, AI tutors and multi-tenant AI platforms with React, TypeScript, Node.js, Python, FastAPI, PostgreSQL and AWS.
+> Full Stack Engineer and team lead at Vsynergize AI in Pune, India. Builds voice AI agents, AI tutoring platforms and multi-tenant B2B SaaS with React, TypeScript, Node.js, Python, FastAPI, PostgreSQL and AWS.
 
-- Site: https://niraj-chordia.vercel.app
-- Résumé (PDF): https://niraj-chordia.vercel.app/niraj-chordia-resume.pdf
-- Email: niraj22chordia@gmail.com
-- GitHub: https://github.com/Niraj-22
-- LinkedIn: https://www.linkedin.com/in/niraj-c-683170247
+Contact by email at niraj22chordia@gmail.com. Numbers below match the résumé.
+
+## Profile
+
+- [Portfolio](https://niraj-chordia.vercel.app/): projects, experience, skills and contact details
+- [Selected work](https://niraj-chordia.vercel.app/#work): voice AI, AI tutoring, analytics and machine-learning projects with architecture diagrams
+- [Experience](https://niraj-chordia.vercel.app/#experience): roles from intern to team lead, 2024 to now
+- [Résumé (PDF)](https://niraj-chordia.vercel.app/niraj-chordia-resume.pdf): one-page résumé
+- [GitHub](https://github.com/Niraj-22): open-source code
+- [LinkedIn](https://www.linkedin.com/in/niraj-c-683170247): professional profile
 
 ## Systems
 
-- AI voice contact centre: an AI voice agent on Twilio SIP and LiveKit that handles 500+ calls a day across 100+ concurrent campaigns, with handoff to human agents. Voice startup latency cut by about 80%.
-- AI tutoring platform: a multi-tenant learning platform with 7 roles, 500+ REST endpoints, RAG over course notes in Qdrant and 2,000+ automated tests.
-- Martech analytics dashboard (DViO Digital): 20+ advertising APIs into Snowflake, Claude-generated insights, ETL costs cut by 90%.
-- ClientConnect: RFM scoring and K-Means customer segmentation. Source: https://github.com/Niraj-22/clientconnect
+- [AI voice contact centre](https://niraj-chordia.vercel.app/#voice-contact-centre): AI voice agent on Twilio SIP and LiveKit handling 500+ calls a day across 100+ concurrent campaigns, with handoff to human agents; voice startup latency cut by about 80%
+- [AI tutoring platform](https://niraj-chordia.vercel.app/#ai-tutoring-platform): multi-tenant B2B SaaS learning platform with 7 roles, 500+ REST endpoints, RAG over course notes in Qdrant and 2,000+ automated tests
+- [Martech analytics dashboard](https://niraj-chordia.vercel.app/#martech): 20+ advertising APIs into Snowflake at DViO Digital, Claude-generated insights, ETL costs cut by 90%
+- [ClientConnect](https://github.com/Niraj-22/clientconnect): RFM scoring and K-Means customer segmentation
 
-## Work
+## Optional
 
-- Vsynergize AI, full stack developer and team lead, Feb 2026 to now.
-- DViO Digital, software development engineer (SDE-1), Jul 2024 to Jan 2026.
-- O2h Technology, full stack developer intern, Jan 2024 to Mar 2024.
-
-## Education
-
-- B.E. in Computer Science, Trinity Academy of Engineering, Pune, 2020 to 2024, CGPA 9.05 out of 10.
+- Work history: Vsynergize AI, full stack developer and team lead (Feb 2026 to now); DViO Digital, software development engineer SDE-1 (Jul 2024 to Jan 2026); O2h Technology, full stack developer intern (Jan 2024 to Mar 2024)
+- Education: B.E. in Computer Science, Trinity Academy of Engineering, Pune (2020 to 2024), CGPA 9.05 out of 10
