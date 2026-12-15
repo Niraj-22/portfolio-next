@@ -27,7 +27,7 @@ const jsonLd = {
       description: site.description,
       isPartOf: { "@id": `${site.url}/#website` },
       mainEntity: { "@id": `${site.url}/#person` },
-      dateModified: site.updated,
+      dateModified: `${site.updated}T00:00:00+05:30`,
     },
     {
       "@type": "Person",
