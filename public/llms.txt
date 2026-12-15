@@ -11,7 +11,7 @@
 ## Systems
 
 - AI voice contact centre: an AI voice agent on Twilio SIP and LiveKit that handles 500+ calls a day across 100+ concurrent campaigns, with handoff to human agents. Voice startup latency cut by about 80%.
-- AI tutoring platform: a multi-tenant learning platform with 7 roles, 500+ REST endpoints, RAG over course notes in Qdrant, 99% uptime and 2,000+ automated tests.
+- AI tutoring platform: a multi-tenant learning platform with 7 roles, 500+ REST endpoints, RAG over course notes in Qdrant and 2,000+ automated tests.
 - Martech analytics dashboard (DViO Digital): 20+ advertising APIs into Snowflake, Claude-generated insights, ETL costs cut by 90%.
 - ClientConnect: RFM scoring and K-Means customer segmentation. Source: https://github.com/Niraj-22/clientconnect
 

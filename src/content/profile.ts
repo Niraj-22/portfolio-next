@@ -6,7 +6,7 @@ export const site = {
   title: "Niraj Chordia | Full Stack Engineer, React and AI, Pune",
   description:
     "Niraj Chordia is a full stack engineer and team lead in Pune building voice AI agents and multi-tenant AI platforms with React, TypeScript, Node.js, Python and AWS.",
-  updated: "2026-12-14",
+  updated: "2026-12-15",
 } as const;
 
 export const profile = {
@@ -95,11 +95,11 @@ export const systems: System[] = [
     summary: "A multi-tenant learning platform where every student gets an AI tutor.",
     body: [
       "I own its architecture: seven roles, 500+ REST endpoints and tenants kept apart at every layer. Students get AI tutor chat, quizzes and learning-gap detection, faculty get AI tools for their courses, and admins get analytics.",
-      "The tutor resolves doubts around the clock using retrieval over course notes in Qdrant. The same backend powers a WhatsApp assistant on Twilio and an MCP plugin on the ChatGPT and Claude testing marketplaces. It runs at 99% uptime behind 2,000+ automated tests, and the demo I led won a partnership with a major institution.",
+      "The tutor resolves doubts around the clock using retrieval over course notes in Qdrant. The same backend powers a WhatsApp assistant on Twilio and an MCP plugin on the ChatGPT and Claude testing marketplaces. It’s backed by 2,000+ automated tests, and the demo I led won a partnership with a major institution.",
     ],
     stack: "Built with React, TypeScript, FastAPI, PostgreSQL, Qdrant and AWS.",
     tags: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Qdrant", "AWS"],
-    metrics: [{ value: "500+", label: "REST endpoints" }, { value: "99%", label: "uptime" }, { value: "2,000+", label: "automated tests" }],
+    metrics: [{ value: "7", label: "user roles" }, { value: "500+", label: "REST endpoints" }, { value: "2,000+", label: "automated tests" }],
     flow: {
       title: "AI tutoring platform flow",
       caption:
@@ -195,7 +195,7 @@ export const systems: System[] = [
 export const stats = [
   { to: 500, suffix: "+", label: "AI calls handled a day" },
   { to: 2000, suffix: "+", label: "automated tests" },
-  { to: 99, suffix: "%", label: "platform uptime" },
+  { to: 100, suffix: "+", label: "live voice campaigns" },
   { to: 80, suffix: "%", label: "faster voice startup" },
 ];
 
@@ -218,8 +218,8 @@ export const roles: Role[] = [
     startLabel: "Feb 2026",
     endLabel: "now",
     points: [
-      "Lead 4 to 6 engineers, 3 of them reporting to me. I own architecture, sprint priorities and code review standards, and I’m still the top contributor, with 24% of the team’s pull requests.",
-      "Built a multi-tenant AI tutoring platform with 7 roles and 500+ REST endpoints, running at 99% uptime.",
+      "Lead 4 to 6 engineers, 3 of them reporting to me. I own architecture, sprint priorities and code review standards, and I’m the top contributor across the engineering organisation, with 24% of all pull requests.",
+      "Built a multi-tenant B2B SaaS AI tutoring platform with 7 roles and 500+ REST endpoints: AI tutor chat, quizzes, learning-gap detection and admin analytics.",
       "Shipped an AI voice contact centre that handles 500+ calls a day, in about six weeks, and cut voice startup latency by about 80%.",
       "Launched a 24/7 WhatsApp AI assistant on Twilio and an MCP plugin on the ChatGPT and Claude testing marketplaces, with usage limits and monitoring.",
       "Grew the test suite past 2,000 automated tests across pytest, Vitest and Playwright.",
