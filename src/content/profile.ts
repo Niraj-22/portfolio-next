@@ -25,6 +25,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/niraj-c-683170247",
   linkedinLabel: "linkedin.com/in/niraj-c-683170247",
   resume: "/niraj-chordia-resume.pdf",
+  photo: "/niraj-chordia.jpg",
   caption:
     "I’m a full stack engineer. I build voice agents, AI tutors and the platforms they run on, and I lead a team of engineers at Vsynergize AI in Pune.",
 } as const;

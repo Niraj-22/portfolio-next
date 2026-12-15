@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import { Enhancements } from "@/components/Enhancements";
 import { VoiceOrb } from "@/components/hero/VoiceOrb";
 import Magnet from "@/components/Magnet";
@@ -37,7 +38,7 @@ const jsonLd = {
       jobTitle: profile.jobTitle,
       description: site.description,
       url: site.url,
-      image: `${site.url}/opengraph-image`,
+      image: `${site.url}${profile.photo}`,
       email: `mailto:${profile.email}`,
       telephone: profile.phone,
       address: {
@@ -124,10 +125,25 @@ export default function Home() {
           <VoiceOrb />
 
           <div className="wrap relative flex min-h-svh flex-col justify-center pt-28 pb-16 max-[820px]:justify-end max-[820px]:pt-[46svh] max-[820px]:pb-12">
-            <p className="mb-6 flex items-center gap-2.5 text-sm font-medium text-muted-foreground motion-safe:animate-fade-up">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
-              Full Stack Engineer at {profile.employer}
-            </p>
+            <div className="mb-7 flex items-center gap-3.5 motion-safe:animate-fade-up">
+              <Image
+                src={profile.photo}
+                alt={`Photo of ${profile.name}`}
+                width={48}
+                height={48}
+                loading="eager"
+                className="size-12 shrink-0 rounded-full object-cover ring-1 ring-border"
+              />
+              <p className="text-sm leading-snug">
+                <span className="block font-medium text-foreground">
+                  Full Stack Engineer at {profile.employer}
+                </span>
+                <span className="mt-0.5 flex items-center gap-1.5 text-muted-foreground">
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
+                  {profile.locality}, India
+                </span>
+              </p>
+            </div>
 
             <h1
               id="hero-title"
