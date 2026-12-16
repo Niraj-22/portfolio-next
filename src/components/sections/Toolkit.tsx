@@ -1,39 +1,30 @@
-import ScrollVelocity from "@/components/ScrollVelocity";
 import { award, education, toolkit } from "@/content/profile";
-import { cn } from "@/lib/utils";
-import { SectionHead, Tags, card, section } from "./ui";
-
-const stack =
-  "React     Next.js     TypeScript     Node.js     Python     FastAPI     LiveKit     Twilio     PostgreSQL     Qdrant     AWS     Snowflake";
-
-export function Marquee() {
-  return (
-    <div aria-hidden="true" className="border-y border-border py-5">
-      <ScrollVelocity
-        texts={[stack]}
-        velocity={28}
-        numCopies={3}
-        fadeEdges
-        className="px-6 text-[clamp(1.1rem,2vw,1.5rem)] font-medium whitespace-pre text-muted-foreground"
-        scrollerClassName="scroller font-sans! leading-normal! tracking-normal! drop-shadow-none!"
-      />
-    </div>
-  );
-}
+import { SectionHead } from "./ui";
 
 export function Toolkit() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className={section}>
-      <SectionHead id="skills-title" title="Skills">
-        The tools behind the work above, grouped by where they sit in the stack.
-      </SectionHead>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {toolkit.map((g) => (
-          <div key={g.group} className={cn(card, "reveal")}>
-            <h3 className="mb-4 text-base font-semibold">{g.group}</h3>
-            <Tags items={g.items} label={g.group} />
-          </div>
-        ))}
+    <section
+      id="skills"
+      aria-labelledby="skills-title"
+      className="border-y border-border bg-card py-[clamp(4.5rem,8vw,7rem)]"
+    >
+      <div className="wrap">
+        <SectionHead id="skills-title" title="Skills">
+          The tools behind the work above, grouped by where they sit in the stack.
+        </SectionHead>
+        <div className="grid gap-x-12 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {toolkit.map((g) => (
+            <div key={g.group} className="reveal">
+              <h3 className="mb-3 text-sm font-medium text-muted-foreground">{g.group}</h3>
+              <ul aria-label={g.group} className="space-y-1 text-lg leading-snug font-medium">
+                {g.core.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              <p className="mt-4 max-w-[40ch] text-sm text-muted-foreground">Also {g.also.join(", ")}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -41,24 +32,19 @@ export function Toolkit() {
 
 export function Education() {
   return (
-    <section id="education" aria-labelledby="education-title" className={section}>
+    <section id="education" aria-labelledby="education-title" className="wrap pt-[clamp(5rem,9vw,7.5rem)]">
       <SectionHead id="education-title" title="Education and awards" />
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        <div className={cn(card, "reveal")}>
-          <p className="mb-2 text-sm text-muted-foreground">{education.years}</p>
-          <h3 className="display-mid text-xl leading-snug font-semibold">{education.degree}</h3>
-          <p className="mt-1 text-soft">
+      <div className="reveal grid gap-x-16 gap-y-12 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div>
+          <h3 className="display-mid text-2xl leading-snug font-semibold">{education.degree}</h3>
+          <p className="mt-1.5 text-soft">
             {education.school}, {education.locality}
           </p>
-          <p className="mt-6 text-sm text-muted-foreground">
-            <span className="display-tight mr-2 text-4xl font-semibold text-foreground">9.05</span>
-            CGPA out of 10
+          <p className="text-sm text-muted-foreground">
+            {education.years}, {education.grade}
           </p>
         </div>
-        <div className={cn(card, "reveal")}>
-          <p className="mb-2 text-sm text-muted-foreground">Hackathon</p>
-          <h3 className="display-mid text-xl leading-snug font-semibold">{award}</h3>
-        </div>
+        <h3 className="display-mid max-w-[24ch] text-2xl leading-snug font-semibold">{award}</h3>
       </div>
     </section>
   );

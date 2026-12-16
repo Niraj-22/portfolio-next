@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import { Enhancements } from "@/components/Enhancements";
 import { VoiceOrb } from "@/components/hero/VoiceOrb";
@@ -6,7 +5,7 @@ import Magnet from "@/components/Magnet";
 import { ThemeToggle } from "@/components/theme";
 import { Contact } from "@/components/sections/Contact";
 import { Systems } from "@/components/sections/Systems";
-import { Education, Marquee, Toolkit } from "@/components/sections/Toolkit";
+import { Education, Toolkit } from "@/components/sections/Toolkit";
 import { WorkHistory } from "@/components/sections/WorkHistory";
 import { award, education, knowsAbout, profile, roles, site, stats } from "@/content/profile";
 
@@ -71,7 +70,7 @@ const nameWords = (() => {
 })();
 
 const navLink =
-  "rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current]:text-foreground";
+  "inline-flex h-11 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current]:text-foreground";
 
 const button =
   "inline-flex h-11 items-center rounded-md px-5 text-[0.9375rem] font-medium transition-colors";
@@ -86,9 +85,9 @@ export default function Home() {
         Skip to content
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
         <div className="wrap flex h-16 items-center justify-between gap-4">
-          <a href="#top" className="text-[0.95rem] font-semibold tracking-tight text-foreground">
+          <a href="#top" className="inline-flex h-11 items-center text-[0.95rem] font-semibold tracking-tight text-foreground">
             Niraj Chordia
           </a>
           <nav aria-label="Sections" className="nav flex items-center gap-1">
@@ -109,9 +108,9 @@ export default function Home() {
                 </a>
               </li>
             </ul>
-            <ThemeToggle className="grid size-9 cursor-pointer place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" />
+            <ThemeToggle className="grid size-11 cursor-pointer place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" />
             <a
-              className="ml-1 inline-flex h-9 items-center rounded-md border border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+              className="ml-1 inline-flex h-11 items-center rounded-md border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
               href="#contact"
             >
               Contact
@@ -138,10 +137,7 @@ export default function Home() {
                 <span className="block font-medium text-foreground">
                   Full Stack Engineer at {profile.employer}
                 </span>
-                <span className="mt-0.5 flex items-center gap-1.5 text-muted-foreground">
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
-                  {profile.locality}, India
-                </span>
+                <span className="mt-0.5 block text-muted-foreground">{profile.locality}, India</span>
               </p>
             </div>
 
@@ -179,7 +175,7 @@ export default function Home() {
             >
               <Magnet padding={40} magnetStrength={6}>
                 <a
-                  className={`${button} bg-foreground text-background hover:opacity-90`}
+                  className={`${button} bg-foreground text-background hover:opacity-90 active:opacity-75`}
                   href={`mailto:${profile.email}`}
                 >
                   Email me
@@ -203,12 +199,8 @@ export default function Home() {
             >
               {stats.map((s) => (
                 <li key={s.label}>
-                  <span
-                    className="num display-tight block text-[clamp(1.6rem,2.6vw,2.1rem)] leading-tight font-semibold tabular-nums"
-                    style={{ "--to": s.to } as CSSProperties}
-                  >
-                    <span className="num-text">{s.to.toLocaleString("en-IN")}</span>
-                    {s.suffix}
+                  <span className="display-tight block text-[clamp(1.6rem,2.6vw,2.1rem)] leading-tight font-semibold tabular-nums">
+                    {s.value}
                   </span>
                   <span className="mt-1 block text-sm text-muted-foreground">{s.label}</span>
                 </li>
@@ -217,21 +209,20 @@ export default function Home() {
           </div>
         </section>
 
-        <Marquee />
-        <div className="wrap">
-          <Systems />
-          <WorkHistory />
-          <Toolkit />
-          <Education />
-          <Contact />
-        </div>
+        <Systems />
+        <WorkHistory />
+        <Toolkit />
+        <Education />
+        <Contact />
       </main>
 
-      <footer className="wrap flex flex-wrap justify-between gap-4 border-t border-border pt-8 pb-12 text-sm text-muted-foreground">
-        <p>© 2026 {profile.name}</p>
-        <a href="#top" className="hover:text-foreground">
-          Back to top
-        </a>
+      <footer className="wrap text-sm text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 pb-10">
+          <p>© 2026 {profile.name}</p>
+          <a href="#top" className="inline-flex h-11 items-center hover:text-foreground">
+            Back to top
+          </a>
+        </div>
       </footer>
 
       <Enhancements />

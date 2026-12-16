@@ -32,9 +32,9 @@
   --tint: #111114;
   --soft: #34343c;
   --brand: #3451d1;
-  --card-shadow: 0 1px 2px rgb(17 17 20 / 0.04);
-  --diagram-bg: #fcfcfd;
-  --diagram-dot: rgb(17 17 20 / 0.07);
+  --line-edge: #85868f;
+  --line-mid: #bdbdc5;
+  --line-low: #dcdce1;
   color-scheme: light;
 }
 
@@ -61,9 +61,9 @@
   --tint: #ffffff;
   --soft: #c9c9d1;
   --brand: #8ea2ff;
-  --card-shadow: none;
-  --diagram-bg: #0e0e11;
-  --diagram-dot: rgb(255 255 255 / 0.06);
+  --line-edge: #85858f;
+  --line-mid: #4a4a54;
+  --line-low: #2c2c33;
   color-scheme: dark;
 }
 
@@ -146,12 +146,15 @@
 }
 
 @layer base {
+  /* The ring colour is set at rest too, so transition-colors never fades it in. */
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
 
   html {
     background: var(--background);
+    overflow-x: clip;
+    scrollbar-color: var(--input) transparent;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -173,49 +176,28 @@
     border-radius: 6px;
   }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  :is(a, button, summary):active {
+    opacity: 0.7;
+  }
+
   [id] {
     scroll-margin-top: 5.5rem;
   }
 }
 
 /* --------------------------------------------- effects Tailwind can't express */
-
-/* Count-up for the hero stats: pure CSS, the real number stays in the HTML. */
-@property --n {
-  syntax: "<integer>";
-  inherits: false;
-  initial-value: 0;
-}
-
-.num {
-  --n: var(--to);
-  counter-reset: n var(--n);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-js] .num {
-    animation: count 2.2s var(--ease-spring) 0.9s both;
-  }
-
-  [data-js] .num-text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  [data-js] .num::before {
-    content: counter(n);
-  }
-}
-
-@keyframes count {
-  from {
-    --n: 0;
-  }
-}
 
 /* Scroll reveals: compositor-driven where supported, IntersectionObserver otherwise. */
 @media (prefers-reduced-motion: no-preference) {
@@ -224,12 +206,6 @@
       animation: reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 30%;
-    }
-
-    .timeline-line::after {
-      animation: grow linear both;
-      animation-timeline: --timeline;
-      animation-range: entry 20% cover 65%;
     }
   }
 
@@ -252,24 +228,6 @@
     opacity: 0;
     translate: 0 28px;
   }
-}
-
-@keyframes grow {
-  from {
-    transform: scaleY(0);
-  }
-}
-
-.timeline-wrap {
-  view-timeline-name: --timeline;
-}
-
-.timeline-line::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--brand);
-  transform-origin: top;
 }
 
 /* Smooth open and close for <details>. */
@@ -295,13 +253,32 @@
   display: none;
 }
 
-/* Flow diagrams: dim other edges while a node is hovered. */
+/* Flow diagrams: hovering dims the other edges and runs packets along the path. */
 .flow svg:has(.node:hover) .edge {
   opacity: 0.2;
+}
+
+.flow .packet {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.flow svg:hover .packet {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .flow .packet {
     display: none;
   }
+}
+
+/* Hairline figures take the page's palette; the accent marks the active part. */
+.figure {
+  --hairline-plate: var(--background);
+  --hairline-hi: var(--brand);
+  --hairline-edge: var(--line-edge);
+  --hairline-mid: var(--line-mid);
+  --hairline-lo: var(--line-low);
+  --hairline-stroke: 1;
 }

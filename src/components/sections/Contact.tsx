@@ -1,5 +1,4 @@
 import { profile } from "@/content/profile";
-import { card, section } from "./ui";
 
 const GitHubIcon = () => (
   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -33,11 +32,11 @@ const PhoneIcon = () => (
 
 export function Contact() {
   const social =
-    "inline-flex h-10 items-center gap-2 rounded-md border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted";
+    "inline-flex h-11 items-center gap-2 rounded-md border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted";
   return (
-    <section id="contact" aria-labelledby="contact-title" className={`${section} pb-[clamp(4rem,8vw,6rem)]`}>
-      <div className={`${card} reveal md:p-12`}>
-        <h2 id="contact-title" className="display-tight text-[clamp(1.9rem,4vw,2.75rem)] leading-tight font-semibold">
+    <section id="contact" aria-labelledby="contact-title" className="wrap py-[clamp(6rem,11vw,10rem)]">
+      <div className="reveal">
+        <h2 id="contact-title" className="display-tight text-[clamp(2rem,4.4vw,3.25rem)] leading-tight font-semibold">
           Get in touch
         </h2>
         <p className="mt-3 text-lg text-muted-foreground">
@@ -47,14 +46,14 @@ export function Contact() {
         <div className="my-8 flex flex-wrap items-center gap-x-4 gap-y-3">
           <a
             href={`mailto:${profile.email}`}
-            className="display-tight text-[clamp(1.4rem,3.6vw,2.4rem)] leading-tight font-semibold [overflow-wrap:anywhere] text-foreground underline decoration-border decoration-2 underline-offset-[0.2em] transition-colors hover:decoration-foreground"
+            className="display-tight text-[clamp(1.3rem,4.4vw,3.25rem)] leading-tight font-semibold [overflow-wrap:anywhere] text-foreground underline decoration-border decoration-2 underline-offset-[0.2em] transition-colors hover:decoration-foreground"
           >
             {profile.email}
           </a>
           <button
             type="button"
             data-copy={profile.email}
-            className="hidden h-9 cursor-pointer items-center rounded-md border border-border px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted [[data-js]_&]:inline-flex"
+            className="hidden h-11 cursor-pointer items-center rounded-md border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted [[data-js]_&]:inline-flex"
           >
             Copy email
           </button>

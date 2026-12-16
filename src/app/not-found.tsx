@@ -13,21 +13,17 @@ const button = "inline-flex h-11 items-center rounded-md px-5 text-[0.9375rem] f
 export default function NotFound() {
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="border-b border-border/70">
+      <header className="border-b border-border">
         <div className="wrap flex h-16 items-center justify-between">
           <Link href="/" className="text-[0.95rem] font-semibold tracking-tight text-foreground">
             {profile.name}
           </Link>
-          <ThemeToggle className="grid size-9 cursor-pointer place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" />
+          <ThemeToggle className="grid size-11 cursor-pointer place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" />
         </div>
       </header>
 
       <main id="main" className="wrap flex w-full flex-1 flex-col justify-center py-20">
-        <p className="flex items-center gap-2.5 text-sm font-medium text-muted-foreground">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
-          Error 404
-        </p>
-        <h1 className="display-tight mt-4 max-w-[18ch] text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.02] font-semibold">
+        <h1 className="display-tight max-w-[18ch] text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.02] font-semibold">
           This page doesn’t exist
         </h1>
         <p className="mt-5 max-w-[46ch] text-lg text-muted-foreground">
@@ -35,7 +31,7 @@ export default function NotFound() {
           page.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/" className={`${button} bg-foreground text-background hover:opacity-90`}>
+          <Link href="/" className={`${button} bg-foreground text-background hover:opacity-90 active:opacity-75`}>
             Back to home
           </Link>
           <Link
@@ -56,8 +52,8 @@ export default function NotFound() {
         </p>
       </main>
 
-      <footer className="wrap w-full border-t border-border pt-6 pb-10 text-sm text-muted-foreground">
-        © 2026 {profile.name}
+      <footer className="wrap w-full text-sm text-muted-foreground">
+        <p className="border-t border-border pt-6 pb-10">© 2026 {profile.name}</p>
       </footer>
     </div>
   );

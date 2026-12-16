@@ -6,7 +6,7 @@ export const site = {
   title: "Niraj Chordia | Full Stack Engineer, React and AI, Pune",
   description:
     "Niraj Chordia is a full stack engineer and team lead in Pune building voice AI agents and multi-tenant AI platforms with React, TypeScript, Node.js, Python and AWS.",
-  updated: "2026-12-15",
+  updated: "2026-12-16",
 } as const;
 
 export const profile = {
@@ -38,6 +38,9 @@ export type Flow = {
   edges: [string, string][];
 };
 
+// The line drawing used as each project's picture (src/components/figures).
+export type FigureName = "phone" | "graduate" | "dashboard" | "segments";
+
 export type System = {
   id: string;
   name: string;
@@ -45,9 +48,9 @@ export type System = {
   summary: string;
   body: string[];
   stack: string;
-  tags: string[];
   metrics: { value: string; label: string }[];
   link?: { href: string; label: string };
+  figure: { name: FigureName; label: string };
   flow: Flow;
 };
 
@@ -63,8 +66,8 @@ export const systems: System[] = [
       "It handles more than 500 calls a day across 100+ concurrent campaigns, with tenant isolation, role-based access and a clean transfer to human agents. Reworking the pipeline cut voice startup latency by about 80%.",
     ],
     stack: "Built with Node.js, LiveKit, Twilio SIP and PostgreSQL.",
-    tags: ["Node.js", "LiveKit", "Twilio SIP", "PostgreSQL", "Krisp"],
     metrics: [{ value: "500+", label: "calls a day" }, { value: "100+", label: "live campaigns" }, { value: "80%", label: "faster voice startup" }],
+    figure: { name: "phone", label: "Line drawing of a desk telephone" },
     flow: {
       title: "Voice contact centre call flow",
       caption:
@@ -99,8 +102,8 @@ export const systems: System[] = [
       "The tutor resolves doubts around the clock using retrieval over course notes in Qdrant. The same backend powers a WhatsApp assistant on Twilio and an MCP plugin on the ChatGPT and Claude testing marketplaces. It’s backed by 2,000+ automated tests, and the demo I led won a partnership with a major institution.",
     ],
     stack: "Built with React, TypeScript, FastAPI, PostgreSQL, Qdrant and AWS.",
-    tags: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Qdrant", "AWS"],
     metrics: [{ value: "7", label: "user roles" }, { value: "500+", label: "REST endpoints" }, { value: "2,000+", label: "automated tests" }],
+    figure: { name: "graduate", label: "Line drawing of a graduation cap on a stack of books" },
     flow: {
       title: "AI tutoring platform flow",
       caption:
@@ -136,8 +139,8 @@ export const systems: System[] = [
       "Insights generated with the Claude API raised engagement by 35%. Moving rendering to the server improved Core Web Vitals by 40%, alongside 25% growth in adoption.",
     ],
     stack: "Built with Next.js, React, Snowflake, REST APIs and the Anthropic Claude API.",
-    tags: ["Next.js", "React", "Snowflake", "Claude API"],
     metrics: [{ value: "20+", label: "ad platforms" }, { value: "90%", label: "lower ETL cost" }, { value: "35%", label: "more engagement" }],
+    figure: { name: "dashboard", label: "Line drawing of a monitor showing a bar chart" },
     flow: {
       title: "Martech dashboard data flow",
       caption:
@@ -169,9 +172,9 @@ export const systems: System[] = [
       "It scores customers by recency, frequency and monetary value, then groups them with K-Means so each segment gets offers that fit. It cut response times by 35%, and access is protected with JWT and role-based permissions.",
     ],
     stack: "Built with React, Node.js, MongoDB, Python and scikit-learn.",
-    tags: ["React", "Node.js", "MongoDB", "Python", "scikit-learn"],
-    metrics: [{ value: "35%", label: "faster responses" }, { value: "RFM", label: "plus K-Means" }],
+    metrics: [{ value: "35%", label: "faster responses" }],
     link: { href: "https://github.com/Niraj-22/clientconnect", label: "Read the source on GitHub" },
+    figure: { name: "segments", label: "Line drawing of people sorted into three groups" },
     flow: {
       title: "ClientConnect segmentation flow",
       caption:
@@ -194,10 +197,10 @@ export const systems: System[] = [
 ];
 
 export const stats = [
-  { to: 500, suffix: "+", label: "AI calls handled a day" },
-  { to: 2000, suffix: "+", label: "automated tests" },
-  { to: 100, suffix: "+", label: "live voice campaigns" },
-  { to: 80, suffix: "%", label: "faster voice startup" },
+  { value: "500+", label: "AI calls handled a day" },
+  { value: "2,000+", label: "automated tests" },
+  { value: "100+", label: "live voice campaigns" },
+  { value: "80%", label: "faster voice startup" },
 ];
 
 export type Role = {
@@ -256,30 +259,37 @@ export const roles: Role[] = [
   },
 ];
 
-export const toolkit: { group: string; items: string[] }[] = [
+// `core` is what the projects and roles above name; `also` is the rest.
+export const toolkit: { group: string; core: string[]; also: string[] }[] = [
   {
     group: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "JavaScript (ES6+)", "HTML and CSS", "Redux Toolkit", "Zustand", "TanStack Query", "Tailwind CSS"],
+    core: ["React", "Next.js", "TypeScript"],
+    also: ["JavaScript (ES6+)", "HTML and CSS", "Redux Toolkit", "Zustand", "TanStack Query", "Tailwind CSS"],
   },
   {
     group: "Backend",
-    items: ["Node.js", "Express", "Python", "FastAPI", "SQLAlchemy", "REST APIs", "WebSockets", "Microservices", "Event-driven design", "JWT and RBAC", "Multi-tenant architecture"],
+    core: ["Node.js", "Python", "FastAPI", "REST APIs", "Multi-tenant architecture", "JWT and RBAC"],
+    also: ["Express", "SQLAlchemy", "WebSockets", "Microservices", "Event-driven design"],
   },
   {
     group: "AI and real-time",
-    items: ["LLM integration (OpenAI, Claude, Bedrock)", "RAG with Qdrant", "LangChain", "Prompt engineering", "Tool calling", "MCP", "LiveKit", "Twilio", "WebRTC"],
+    core: ["LLM integration (OpenAI, Claude, Bedrock)", "RAG with Qdrant", "LiveKit", "Twilio", "MCP"],
+    also: ["LangChain", "Prompt engineering", "Tool calling", "WebRTC"],
   },
   {
     group: "Data",
-    items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Snowflake"],
+    core: ["PostgreSQL", "MongoDB", "Redis", "Snowflake"],
+    also: ["MySQL"],
   },
   {
     group: "Cloud and DevOps",
-    items: ["AWS: ECS, Lambda, SQS, RDS, Cognito, CloudWatch", "Docker", "CI/CD with CodePipeline", "Sentry"],
+    core: ["AWS: ECS, Lambda, SQS, RDS, Cognito, CloudWatch"],
+    also: ["Docker", "CI/CD with CodePipeline", "Sentry"],
   },
   {
     group: "Testing and process",
-    items: ["pytest", "Vitest", "Playwright", "Git and GitHub", "Code review", "Agile and Scrum"],
+    core: ["pytest", "Vitest", "Playwright", "Code review"],
+    also: ["Git and GitHub", "Agile and Scrum"],
   },
 ];
 
