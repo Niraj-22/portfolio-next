@@ -18,7 +18,7 @@ const HX = [-5, W + 5], HY = 19, CUP = 10.5, GRIP = 6;
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
   let reach = value, near = 0;
-  const C = Cam(45, 0.5, 2);
+  const C = Cam(45, 0.5, 2.4);
   fit(C, [[0, 0, 0], [W, 0, 0], [0, D, 0], [W, D, 0], [HX[0], HY, TOP + 58], [HX[1], HY, TOP + 46]], 200, 166);
   const P = proj(C), front = facing(C), g = mk("g", {}, svg);
 
@@ -74,7 +74,7 @@ function mount({ stage, svg, read }, value) {
 
   const home = P(W / 2, HY, TOP + REST + 10);
   function aim(p) {
-    near = p ? clamp(1.25 - Math.hypot(p[0] - home[0], p[1] - home[1]) / 150, 0, 1) : 0;
+    near = p ? clamp(1.25 - Math.hypot(p[0] - home[0], p[1] - home[1]) / 175, 0, 1) : 0;
     lift.t = REST + reach * near;
     const up = near > 0.35;
     for (const s of [...cups, grip]) s.sil.classList.toggle("hi", up);

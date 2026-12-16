@@ -53,7 +53,7 @@ export function Systems() {
             <Figure
               name={s.figure.name}
               label={s.figure.label}
-              className="max-w-[26rem] max-md:order-first max-md:mx-auto max-md:max-w-[18rem] md:justify-self-end"
+              className="max-w-[28rem] max-md:order-first max-md:mx-auto max-md:max-w-[19rem] md:justify-self-end"
             />
           </div>
 

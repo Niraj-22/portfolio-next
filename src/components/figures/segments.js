@@ -23,7 +23,7 @@ const TRAYS = [
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
   let rise = value, act = -1;
-  const C = Cam(45, 0.5, 1.68);
+  const C = Cam(45, 0.5, 2.2);
   fit(C, [[0, 0, 48], [0, 118, 0], [108, 118, 0], [108, -2, 48], [108, -2, 0]], 200, 166);
   const P = proj(C), front = facing(C), g = mk("g", {}, svg);
 
@@ -40,7 +40,7 @@ function mount({ stage, svg, read }, value) {
     m.torso.setAttribute("d", poly(hull(at(body, 0).concat(at(body, 3), at(neck, 16)))));
     // the head is a ball: the same circle from every side
     const c = P(m.x, m.y, z + 20.5);
-    m.head.setAttribute("d", poly(skull.map((q) => [c[0] + q.u * 1.68, c[1] + q.v * 1.68])));
+    m.head.setAttribute("d", poly(skull.map((q) => [c[0] + q.u * 2.2, c[1] + q.v * 2.2])));
   }
   const B = register(stage, (_dt, now) => {
     let moving = false;
@@ -89,6 +89,6 @@ export const segments = {
   means: "Customers sorted onto three trays: the tray under the pointer rises, and its people hop up in turn.",
   rules: [1, 2, 4, 5],
   range: [6, 13, 20],
-  tour: [[200, 90], [300, 140], [160, 215], null],
+  tour: [[206, 117], [284, 185], [140, 215], null],
   mount,
 };

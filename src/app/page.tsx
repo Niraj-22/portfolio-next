@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Enhancements } from "@/components/Enhancements";
-import { VoiceOrb } from "@/components/hero/VoiceOrb";
+import { Figure } from "@/components/figures/Figure";
 import Magnet from "@/components/Magnet";
 import { ThemeToggle } from "@/components/theme";
 import { Contact } from "@/components/sections/Contact";
@@ -120,93 +120,99 @@ export default function Home() {
       </header>
 
       <main id="main">
-        <section id="top" aria-labelledby="hero-title" className="relative isolate min-h-svh overflow-clip">
-          <VoiceOrb />
-
-          <div className="wrap relative flex min-h-svh flex-col justify-center pt-28 pb-16 max-[820px]:justify-end max-[820px]:pt-[46svh] max-[820px]:pb-12">
-            <div className="mb-7 flex items-center gap-3.5 motion-safe:animate-fade-up">
-              <Image
-                src={profile.photo}
-                alt={`Photo of ${profile.name}`}
-                width={48}
-                height={48}
-                loading="eager"
-                className="size-12 shrink-0 rounded-full object-cover ring-1 ring-border"
-              />
-              <p className="text-sm leading-snug">
-                <span className="block font-medium text-foreground">
-                  Full Stack Engineer at {profile.employer}
-                </span>
-                <span className="mt-0.5 block text-muted-foreground">{profile.locality}, India</span>
-              </p>
-            </div>
-
-            <h1
-              id="hero-title"
-              aria-label={profile.name}
-              className="display-tight text-[clamp(3.25rem,8vw,6.75rem)] leading-[0.95] font-semibold max-[820px]:text-[clamp(3rem,15vw,5rem)]"
-            >
-              {nameWords.map(({ w, letters }) => (
-                <span key={w} aria-hidden="true" className="-mb-[0.12em] block overflow-clip pb-[0.12em]">
-                  {letters.map(({ ch, i }) => (
-                    <span
-                      key={i}
-                      className="inline-block motion-safe:animate-rise"
-                      style={{ animationDelay: `${120 + i * 35}ms` }}
-                    >
-                      {ch}
-                    </span>
-                  ))}
-                </span>
-              ))}
-            </h1>
-
-            <p
-              className="mt-6 max-w-[38ch] text-[clamp(1.125rem,1.8vw,1.35rem)] leading-relaxed text-muted-foreground motion-safe:animate-fade-up"
-              style={{ animationDelay: "450ms" }}
-            >
-              I build voice AI agents, AI tutoring platforms and the systems behind them, and I lead
-              a team of engineers in {profile.locality}.
-            </p>
-
-            <div
-              className="mt-8 flex flex-wrap gap-3 motion-safe:animate-fade-up"
-              style={{ animationDelay: "600ms" }}
-            >
-              <Magnet padding={40} magnetStrength={6}>
-                <a
-                  className={`${button} bg-foreground text-background hover:opacity-90 active:opacity-75`}
-                  href={`mailto:${profile.email}`}
-                >
-                  Email me
-                </a>
-              </Magnet>
-              <Magnet padding={40} magnetStrength={6}>
-                <a
-                  className={`${button} border border-border bg-card text-foreground hover:bg-muted`}
-                  href={profile.resume}
-                  download
-                >
-                  Download résumé (PDF)
-                </a>
-              </Magnet>
-            </div>
-
-            <ul
-              aria-label="Highlights"
-              className="mt-14 grid max-w-[720px] grid-cols-4 gap-6 border-t border-border pt-6 motion-safe:animate-fade-up max-[820px]:mt-10 max-[820px]:grid-cols-2"
-              style={{ animationDelay: "750ms" }}
-            >
-              {stats.map((s) => (
-                <li key={s.label}>
-                  <span className="display-tight block text-[clamp(1.6rem,2.6vw,2.1rem)] leading-tight font-semibold tabular-nums">
-                    {s.value}
+        <section id="top" aria-labelledby="hero-title" className="wrap flex min-h-svh flex-col justify-center pt-20 pb-14 min-[900px]:pt-24">
+          <div className="grid items-center gap-x-10 gap-y-6 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+            <div>
+              <div className="mb-7 flex items-center gap-3.5 motion-safe:animate-fade-up">
+                <Image
+                  src={profile.photo}
+                  alt={`Photo of ${profile.name}`}
+                  width={48}
+                  height={48}
+                  loading="eager"
+                  className="size-12 shrink-0 rounded-full object-cover ring-1 ring-border"
+                />
+                <p className="text-sm leading-snug">
+                  <span className="block font-medium text-foreground">
+                    Full Stack Engineer at {profile.employer}
                   </span>
-                  <span className="mt-1 block text-sm text-muted-foreground">{s.label}</span>
-                </li>
-              ))}
-            </ul>
+                  <span className="mt-0.5 block text-muted-foreground">{profile.locality}, India</span>
+                </p>
+              </div>
+
+              <h1
+                id="hero-title"
+                aria-label={profile.name}
+                className="display-tight text-[clamp(3.25rem,8vw,6.75rem)] leading-[0.95] font-semibold max-[899px]:text-[clamp(3rem,15vw,5rem)]"
+              >
+                {nameWords.map(({ w, letters }) => (
+                  <span key={w} aria-hidden="true" className="-mb-[0.12em] block overflow-clip pb-[0.12em]">
+                    {letters.map(({ ch, i }) => (
+                      <span
+                        key={i}
+                        className="inline-block motion-safe:animate-rise"
+                        style={{ animationDelay: `${120 + i * 35}ms` }}
+                      >
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
+                ))}
+              </h1>
+
+              <p
+                className="mt-6 max-w-[38ch] text-[clamp(1.125rem,1.8vw,1.35rem)] leading-relaxed text-muted-foreground motion-safe:animate-fade-up"
+                style={{ animationDelay: "450ms" }}
+              >
+                I build voice AI agents, AI tutoring platforms and the systems behind them, and I lead
+                a team of engineers in {profile.locality}.
+              </p>
+
+              <div
+                className="mt-8 flex flex-wrap gap-3 motion-safe:animate-fade-up"
+                style={{ animationDelay: "600ms" }}
+              >
+                <Magnet padding={40} magnetStrength={6}>
+                  <a
+                    className={`${button} bg-foreground text-background hover:opacity-90 active:opacity-75`}
+                    href={`mailto:${profile.email}`}
+                  >
+                    Email me
+                  </a>
+                </Magnet>
+                <Magnet padding={40} magnetStrength={6}>
+                  <a
+                    className={`${button} border border-border bg-card text-foreground hover:bg-muted`}
+                    href={profile.resume}
+                    download
+                  >
+                    Download résumé (PDF)
+                  </a>
+                </Magnet>
+              </div>
+            </div>
+
+            <Figure
+              name="desk"
+              label="Line drawing of a desk with a laptop showing code, a headset and a mug"
+              className="max-w-[42rem] max-[899px]:order-first max-[899px]:mx-auto max-[899px]:max-w-[17rem] min-[900px]:justify-self-end"
+            />
           </div>
+
+          <ul
+            aria-label="Highlights"
+            className="mt-12 grid grid-cols-4 gap-6 border-t border-border pt-6 motion-safe:animate-fade-up max-[820px]:mt-10 max-[820px]:grid-cols-2"
+            style={{ animationDelay: "750ms" }}
+          >
+            {stats.map((s) => (
+              <li key={s.label}>
+                <span className="display-tight block text-[clamp(1.6rem,2.6vw,2.1rem)] leading-tight font-semibold tabular-nums">
+                  {s.value}
+                </span>
+                <span className="mt-1 block text-sm text-muted-foreground">{s.label}</span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <Systems />

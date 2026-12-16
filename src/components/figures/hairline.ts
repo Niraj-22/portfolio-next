@@ -1,5 +1,6 @@
 import type { FigureName } from "@/content/profile";
 import { dashboard } from "./dashboard";
+import { desk } from "./desk";
 import { HL } from "./engine";
 import { graduate } from "./graduate";
 import { phone } from "./phone";
@@ -17,7 +18,7 @@ type Definition = {
 
 export type Drawing = { play: () => void; rest: () => void; destroy: () => void };
 
-const figures = { phone, graduate, dashboard, segments } as unknown as Record<FigureName, Definition>;
+const figures = { desk, phone, graduate, dashboard, segments } as unknown as Record<FigureName, Definition>;
 const engine = HL as unknown as {
   inject: (root: Document) => void;
   mk: (tag: string, attrs: Record<string, string>, parent: Element) => SVGSVGElement;

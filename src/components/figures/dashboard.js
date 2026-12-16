@@ -18,7 +18,7 @@ const REST = [16, 25, 20, 34, 28, 44, 37], BX = 14, PITCH = 10.6, BW = 7;
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
   let reach = value, over = null;
-  const C = Cam(45, 0.5, 1.6);
+  const C = Cam(45, 0.5, 2.1);
   fit(C, [[0, 0, Z1], [0, T, Z0], [W, T, Z0], [W, 0, Z1], [W / 2 + 26, 28, 0], [W / 2 - 26, 28, 0]], 200, 166);
   const P = proj(C), front = facing(C), g = mk("g", {}, svg);
   const face = (ring, y) => ring.map((q) => P(q.u, y, q.v));
@@ -83,6 +83,6 @@ export const dashboard = {
   means: "A monitor showing a bar chart: the pointer brushes the bars, and each grows, the nearest most.",
   rules: [1, 3, 4, 8],
   range: [2, 3.4, 5],
-  tour: [[130, 150], [175, 170], [215, 190], null],
+  tour: [[113, 147], [165, 173], [211, 196], null],
   mount,
 };

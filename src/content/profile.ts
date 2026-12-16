@@ -38,8 +38,8 @@ export type Flow = {
   edges: [string, string][];
 };
 
-// The line drawing used as each project's picture (src/components/figures).
-export type FigureName = "phone" | "graduate" | "dashboard" | "segments";
+// The line drawings in src/components/figures: the desk in the hero, then one a project.
+export type FigureName = "desk" | "phone" | "graduate" | "dashboard" | "segments";
 
 export type System = {
   id: string;

@@ -282,3 +282,15 @@
   --hairline-lo: var(--line-low);
   --hairline-stroke: 1;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .figure > svg {
+    animation: figure-in 0.6s ease-out;
+  }
+}
+
+@keyframes figure-in {
+  from {
+    opacity: 0;
+  }
+}

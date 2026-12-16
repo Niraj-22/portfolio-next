@@ -19,8 +19,8 @@ const CX = 43, CY = 33, HALF = 41, STEP = 45;
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
   let gap = value, act = -1;
-  const C = Cam(45, 0.5, 1.68);
-  fit(C, [[0, 70, 0], [92, 2, 0], [92, 70, 0], [CX - HALF, CY - HALF, 96], [CX, CY, 90]], 200, 166);
+  const C = Cam(45, 0.5, 2.2);
+  fit(C, [[0, 70, 0], [92, 2, 0], [92, 70, 0], [CX - HALF, CY - HALF, 80], [CX, CY, 90]], 200, 166);
   const P = proj(C), front = facing(C), g = mk("g", {}, svg);
 
   const items = [];
@@ -87,6 +87,6 @@ export const graduate = {
   means: "A graduation cap on a stack of books: the pointer picks a book, and everything above it lifts away.",
   rules: [1, 2, 5, 9],
   range: [10, 20, 28],
-  tour: [[200, 240], [200, 205], [200, 110], null],
+  tour: [[200, 256], [200, 206], [200, 95], null],
   mount,
 };
