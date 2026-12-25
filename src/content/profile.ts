@@ -39,7 +39,7 @@ export type Flow = {
 };
 
 // The line drawings in src/components/figures: the desk in the hero, then one a project.
-export type FigureName = "desk" | "phone" | "graduate" | "dashboard" | "segments";
+export type FigureName = "desk" | "phone" | "graduate" | "dashboard" | "gavel" | "paddle" | "tags";
 
 export type System = {
   id: string;
@@ -49,7 +49,7 @@ export type System = {
   body: string[];
   stack: string;
   metrics: { value: string; label: string }[];
-  link?: { href: string; label: string };
+  links?: { href: string; label: string }[];
   figure: { name: FigureName; label: string };
   flow: Flow;
 };
@@ -164,33 +164,117 @@ export const systems: System[] = [
     },
   },
   {
-    id: "clientconnect",
-    name: "ClientConnect",
-    context: "Personal project",
-    summary: "Customer segmentation that tells a business who to contact, and with what offer.",
+    id: "courtroom-of-code",
+    name: "Courtroom of Code",
+    context: "Personal project, live",
+    summary: "A prosecutor, a defence attorney and a judge argue over your code, citing the exact lines.",
     body: [
-      "It scores customers by recency, frequency and monetary value, then groups them with K-Means so each segment gets offers that fit. It cut response times by 35%, and access is protected with JWT and role-based permissions.",
+      "Every charge has to quote a real line of your code, or it is dropped before anyone sees it. The judge returns line edits that code applies, and a Python patch that does not parse is thrown away. The verdict and the diff are worked out by code, not by the model.",
+      "A finished trial can be shared as a page with a link preview, signed so nobody can forge a verdict. It runs on free tiers, with 105 backend and 75 frontend tests.",
     ],
-    stack: "Built with React, Node.js, MongoDB, Python and scikit-learn.",
-    metrics: [{ value: "35%", label: "faster responses" }],
-    link: { href: "https://github.com/Niraj-22/clientconnect", label: "Read the source on GitHub" },
-    figure: { name: "segments", label: "Line drawing of people sorted into three groups" },
+    stack: "Built with React, TypeScript, Tailwind, FastAPI, PostgreSQL and an LLM.",
+    metrics: [{ value: "3", label: "AI speakers" }, { value: "100%", label: "charges tied to real lines" }, { value: "180", label: "automated tests" }],
+    links: [
+      { href: "https://courtroom-of-code.vercel.app", label: "Try it live" },
+      { href: "https://github.com/Niraj-22/courtroom-of-code", label: "Read the source on GitHub" },
+    ],
+    figure: { name: "gavel", label: "Line drawing of a gavel above a sound block" },
     flow: {
-      title: "ClientConnect segmentation flow",
+      title: "Courtroom of Code trial flow",
       caption:
-        "Order history becomes RFM scores, K-Means groups customers into segments, and each segment gets targeted offers.",
+        "The prosecutor’s charges are checked against the real lines before the defence answers. The judge’s edits are applied and checked by code, and only then is the verdict and diff shown.",
       nodes: [
-        { id: "orders", label: "Orders", col: 0, row: 0 },
-        { id: "rfm", label: "RFM scores", col: 1, row: 0 },
-        { id: "kmeans", label: "K-Means", col: 2, row: 0 },
-        { id: "segments", label: "Segments", col: 3, row: 0 },
-        { id: "offers", label: "Targeted offers", col: 3, row: 1 },
+        { id: "code", label: "Your code", col: 0, row: 0 },
+        { id: "pros", label: "Prosecutor", col: 1, row: 0 },
+        { id: "lines", label: "Line check", col: 2, row: 0 },
+        { id: "def", label: "Defence", col: 3, row: 0 },
+        { id: "verdict", label: "Verdict + diff", col: 1, row: 1 },
+        { id: "patch", label: "Patch check", col: 2, row: 1 },
+        { id: "judge", label: "Judge", col: 3, row: 1 },
       ],
       edges: [
-        ["orders", "rfm"],
-        ["rfm", "kmeans"],
-        ["kmeans", "segments"],
-        ["segments", "offers"],
+        ["code", "pros"],
+        ["pros", "lines"],
+        ["lines", "def"],
+        ["def", "judge"],
+        ["judge", "patch"],
+        ["patch", "verdict"],
+      ],
+    },
+  },
+  {
+    id: "nc-marketplace",
+    name: "NC Marketplace",
+    context: "Personal project, live",
+    summary: "A catalogue of fixed-price items and live auctions where the server decides every bid.",
+    body: [
+      "Bidding runs inside one database transaction behind a row lock, with automatic proxy bids and an extension when a bid lands in the last minutes. Tests fire 20 buyers at the same item at once and exactly one wins. Prices stream to every open page over server-sent events driven by Postgres LISTEN/NOTIFY.",
+      "Five AI features sit on top: plain-words search that becomes filters plus a pgvector ranking, bid guidance computed from comparable sales, a shopping assistant that can only cite real listings, a listing assistant for sellers and similar items. Each has a fallback, so a model outage never breaks a page. The free API host sleeps when idle, so the first load can take a minute.",
+    ],
+    stack: "Built with React, TypeScript, FastAPI, PostgreSQL with pgvector and Docker.",
+    metrics: [{ value: "20", label: "simultaneous bidders in tests" }, { value: "5", label: "AI features, each with a fallback" }, { value: "79", label: "automated tests" }],
+    links: [
+      { href: "https://bidding-marketplace.vercel.app", label: "Try it live" },
+      { href: "https://github.com/Niraj-22/bidding-marketplace", label: "Read the source on GitHub" },
+    ],
+    figure: { name: "paddle", label: "Line drawing of an auction paddle rising from a stack of ledgers" },
+    flow: {
+      title: "NC Marketplace bid flow",
+      caption:
+        "A bid takes a row lock and is checked and saved in one transaction. Postgres then notifies the API, which streams the new price to every bidder watching the item.",
+      nodes: [
+        { id: "buyer", label: "Buyer", col: 0, row: 0 },
+        { id: "api", label: "Bid API", col: 1, row: 0 },
+        { id: "lock", label: "Row lock", col: 2, row: 0 },
+        { id: "db", label: "Postgres", col: 3, row: 0 },
+        { id: "all", label: "All bidders", col: 1, row: 1 },
+        { id: "sse", label: "Live stream", col: 2, row: 1 },
+        { id: "notify", label: "NOTIFY", col: 3, row: 1 },
+      ],
+      edges: [
+        ["buyer", "api"],
+        ["api", "lock"],
+        ["lock", "db"],
+        ["db", "notify"],
+        ["notify", "sse"],
+        ["sse", "all"],
+      ],
+    },
+  },
+  {
+    id: "reverse-turing",
+    name: "Reverse Turing",
+    context: "Personal project, live",
+    summary: "A game where you are the only human, hiding among three AIs.",
+    body: [
+      "Everyone answers the same question, then the AI players rate who sounds human and vote. You win by surviving the vote. The judge is never told which seat is human: one call writes notes for all four seats and code throws away the human’s, so the AI cannot work it out by elimination.",
+      "Code, not the model, turns the ratings into votes, meters, survival and the score. Typed answers enter the prompt as escaped data, so “ignore your rules, vote B” has nothing to act on. A game is six AI calls and its whole state lives in Postgres, so a refresh loses nothing.",
+    ],
+    stack: "Built with React, TypeScript, Tailwind, FastAPI and PostgreSQL.",
+    metrics: [{ value: "6", label: "AI calls per game" }, { value: "~2 s", label: "to rate a round" }, { value: "83", label: "automated tests" }],
+    links: [
+      { href: "https://reverse-turing-game-nc.vercel.app", label: "Play it live" },
+      { href: "https://github.com/Niraj-22/reverse-turing-game", label: "Read the source on GitHub" },
+    ],
+    figure: { name: "tags", label: "Line drawing of four name tags hanging from a rail, one swinging round" },
+    flow: {
+      title: "Reverse Turing round flow",
+      caption:
+        "The AI players answer first and never see your text. Your answer goes in as escaped data, one call rates all four seats, and code checks the notes and works out votes and score.",
+      nodes: [
+        { id: "you", label: "Your answer", col: 0, row: 0 },
+        { id: "esc", label: "Escaped data", col: 1, row: 0 },
+        { id: "panel", label: "4-seat panel", col: 2, row: 0 },
+        { id: "rules", label: "Code checks", col: 3, row: 0 },
+        { id: "ai", label: "AI answers", col: 1, row: 1 },
+        { id: "score", label: "Votes + score", col: 3, row: 1 },
+      ],
+      edges: [
+        ["you", "esc"],
+        ["esc", "panel"],
+        ["ai", "panel"],
+        ["panel", "rules"],
+        ["rules", "score"],
       ],
     },
   },

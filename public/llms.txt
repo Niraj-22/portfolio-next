@@ -7,7 +7,7 @@ Contact by email at niraj22chordia@gmail.com. Numbers below match the résumé.
 ## Profile
 
 - [Portfolio](https://niraj-chordia.vercel.app/): projects, experience, skills and contact details
-- [Selected work](https://niraj-chordia.vercel.app/#work): voice AI, AI tutoring, analytics and machine-learning projects with architecture diagrams
+- [Selected work](https://niraj-chordia.vercel.app/#work): voice AI, AI tutoring, analytics and live personal projects with architecture diagrams
 - [Experience](https://niraj-chordia.vercel.app/#experience): roles from intern to team lead, 2024 to now
 - [Résumé (PDF)](https://niraj-chordia.vercel.app/niraj-chordia-resume.pdf): one-page résumé
 - [GitHub](https://github.com/Niraj-22): open-source code
@@ -18,7 +18,9 @@ Contact by email at niraj22chordia@gmail.com. Numbers below match the résumé.
 - [AI voice contact centre](https://niraj-chordia.vercel.app/#voice-contact-centre): AI voice agent on Twilio SIP and LiveKit handling 500+ calls a day across 100+ concurrent campaigns, with handoff to human agents; voice startup latency cut by about 80%
 - [AI tutoring platform](https://niraj-chordia.vercel.app/#ai-tutoring-platform): multi-tenant B2B SaaS learning platform with 7 roles, 500+ REST endpoints, RAG over course notes in Qdrant and 2,000+ automated tests
 - [Martech analytics dashboard](https://niraj-chordia.vercel.app/#martech): 20+ advertising APIs into Snowflake at DViO Digital, Claude-generated insights, ETL costs cut by 90%
-- [ClientConnect](https://github.com/Niraj-22/clientconnect): RFM scoring and K-Means customer segmentation
+- [Courtroom of Code](https://courtroom-of-code.vercel.app): personal project, live. A prosecutor, a defence attorney and a judge argue over pasted code, citing exact lines; charges are checked against real lines, patches are checked by code, shared verdicts are signed. Source: https://github.com/Niraj-22/courtroom-of-code
+- [NC Marketplace](https://bidding-marketplace.vercel.app): personal project, live. Fixed-price items and live auctions with row-locked, concurrency-tested bidding, server-sent price updates and five AI features with fallbacks. Source: https://github.com/Niraj-22/bidding-marketplace
+- [Reverse Turing](https://reverse-turing-game-nc.vercel.app): personal project, live. A game where the only human hides among three AI players; the judge never knows which seat is human and code owns votes and score. Source: https://github.com/Niraj-22/reverse-turing-game
 
 ## Optional
 

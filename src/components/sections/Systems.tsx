@@ -7,8 +7,8 @@ export function Systems() {
   return (
     <section id="work" aria-labelledby="work-title" className="wrap pt-[clamp(5rem,9vw,7.5rem)]">
       <SectionHead id="work-title" title="Selected work">
-        Production voice AI, a multi-tenant learning platform, an analytics product and a
-        machine-learning side project.
+        Production voice AI, a multi-tenant learning platform and an analytics product, plus three
+        projects I built on my own that you can try live.
       </SectionHead>
 
       {systems.map((s, i) => (
@@ -39,14 +39,19 @@ export function Systems() {
               </dl>
 
               <p className="mt-8 text-sm text-muted-foreground">{s.stack}</p>
-              {s.link ? (
-                <a
-                  className="inline-flex min-h-11 items-center text-sm font-medium text-brand underline underline-offset-4"
-                  href={s.link.href}
-                  rel="noopener"
-                >
-                  {s.link.label}
-                </a>
+              {s.links ? (
+                <div className="flex flex-wrap gap-x-6">
+                  {s.links.map((l) => (
+                    <a
+                      key={l.href}
+                      className="inline-flex min-h-11 items-center text-sm font-medium text-brand underline underline-offset-4"
+                      href={l.href}
+                      rel="noopener"
+                    >
+                      {l.label}
+                    </a>
+                  ))}
+                </div>
               ) : null}
             </div>
 

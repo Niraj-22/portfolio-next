@@ -2,9 +2,11 @@ import type { FigureName } from "@/content/profile";
 import { dashboard } from "./dashboard";
 import { desk } from "./desk";
 import { HL } from "./engine";
+import { gavel } from "./gavel";
 import { graduate } from "./graduate";
+import { paddle } from "./paddle";
 import { phone } from "./phone";
-import { segments } from "./segments";
+import { tags } from "./tags";
 
 type Point = [number, number] | null;
 type Definition = {
@@ -18,7 +20,7 @@ type Definition = {
 
 export type Drawing = { play: () => void; rest: () => void; destroy: () => void };
 
-const figures = { desk, phone, graduate, dashboard, segments } as unknown as Record<FigureName, Definition>;
+const figures = { desk, phone, graduate, dashboard, gavel, paddle, tags } as unknown as Record<FigureName, Definition>;
 const engine = HL as unknown as {
   inject: (root: Document) => void;
   mk: (tag: string, attrs: Record<string, string>, parent: Element) => SVGSVGElement;
